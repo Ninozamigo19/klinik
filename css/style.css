@@ -1,0 +1,116 @@
+:root {
+  --annisa-primary: #B1B2FF;
+  --annisa-secondary: #AAC4FF;
+  --annisa-soft: #D2DAFF;
+  --annisa-bg: #EEF1FF;
+  --annisa-ink: #272953;
+
+  --bs-body-bg: var(--annisa-bg);
+  --bs-body-color: var(--annisa-ink);
+  --bs-primary: var(--annisa-primary);
+  --bs-secondary: var(--annisa-secondary);
+  --bs-border-color: var(--annisa-secondary);
+}
+
+body {
+  background-color: var(--annisa-bg);
+  color: var(--annisa-ink);
+}
+
+.annisa-header {
+  background-color: var(--annisa-soft);
+  border-bottom: 1px solid var(--annisa-secondary);
+}
+
+.annisa-card {
+  background-color: #ffffff;
+  border: 1px solid var(--annisa-secondary);
+  border-radius: 1rem;
+}
+
+.annisa-panel-bg {
+  background-color: var(--annisa-bg);
+  border: 1px solid var(--annisa-soft);
+}
+
+.annisa-panel-soft {
+  background-color: rgba(210, 218, 255, 0.55);
+  border: 1px solid var(--annisa-soft);
+}
+
+.btn-annisa-primary {
+  background-color: var(--annisa-primary);
+  border-color: var(--annisa-primary);
+  color: var(--annisa-ink);
+  font-weight: 600;
+}
+
+.btn-annisa-primary:hover,
+.btn-annisa-primary:focus {
+  background-color: var(--annisa-secondary);
+  border-color: var(--annisa-secondary);
+  color: var(--annisa-ink);
+}
+
+.btn-annisa-secondary {
+  background-color: var(--annisa-secondary);
+  border-color: var(--annisa-secondary);
+  color: var(--annisa-ink);
+  font-weight: 600;
+}
+
+.btn-annisa-secondary:hover,
+.btn-annisa-secondary:focus {
+  background-color: var(--annisa-primary);
+  border-color: var(--annisa-primary);
+  color: var(--annisa-ink);
+}
+
+.btn-annisa-outline {
+  background-color: #ffffff;
+  border-color: var(--annisa-primary);
+  color: var(--annisa-ink);
+  font-weight: 600;
+}
+
+.btn-annisa-outline:hover,
+.btn-annisa-outline:focus {
+  background-color: var(--annisa-soft);
+  border-color: var(--annisa-primary);
+  color: var(--annisa-ink);
+}
+
+.annisa-table thead th {
+  background-color: var(--annisa-soft);
+  color: var(--annisa-ink);
+  border-bottom-color: var(--annisa-secondary);
+}
+
+.annisa-table tbody tr:hover {
+  background-color: rgba(238, 241, 255, 0.75);
+}
+
+.annisa-total-box {
+  background-color: rgba(177, 178, 255, 0.28);
+  border: 1px solid var(--annisa-primary);
+}
+
+.form-control:focus {
+  border-color: var(--annisa-primary);
+  box-shadow: 0 0 0 0.2rem rgba(177, 178, 255, 0.35);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+  }
+
+  .annisa-card {
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
+}

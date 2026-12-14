@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klinik Annisa — MVP Kwitansi & Data Pasien</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script src="./js/script.js" defer></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="annisa-header no-print py-3 mb-4 shadow-sm">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div>
+        <!-- <span class="badge rounded-pill text-dark" style="background-color: var(--annisa-primary);">
+          MVP MINI PROJECT
+        </span> -->
+        <h1 class="h4 fw-bold mb-0 mt-1">Klinik Annisa</h1>
+        <small class="opacity-75">Jl Percetakan Negara NO 2, Jakarta</small>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" id="btn-new-receipt" class="btn btn-annisa-primary btn-sm px-3 py-2">
+          + Kwitansi Baru
+        </button>
+        <button type="button" id="btn-print" class="btn btn-annisa-outline btn-sm px-3 py-2">
+          Cetak Kwitansi
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+    <div class="row g-4">
+      <!-- Kolom Kiri: Form CRUD & Pencarian -->
+      <div class="col-lg-6 no-print">
+        <div class="annisa-card p-4 shadow-sm mb-4">
+          <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+            <h2 id="form-title" class="h6 fw-bold mb-0">Form Kwitansi & Data Pasien</h2>
+            <span id="edit-badge" class="badge d-none text-dark" style="background-color: var(--annisa-secondary);">
+              Mode Edit
+            </span>
+          </div>
+
+          <form id="receipt-form">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label for="no-kwitansi" class="form-label small fw-semibold mb-1">No Kwitansi</label>
+                <input id="no-kwitansi" type="text" required placeholder="K1" class="form-control form-control-sm" />
+              </div>
+              <div class="col-sm-6">
+                <label for="tgl-kwitansi" class="form-label small fw-semibold mb-1">Tgl Kwitansi</label>
+                <input id="tgl-kwitansi" type="date" required class="form-control form-control-sm" />
+              </div>
+
+              <div class="col-sm-6">
+                <label for="no-pasien" class="form-label small fw-semibold mb-1">No Pasien</label>
+                <input id="no-pasien" type="text" required placeholder="P2" class="form-control form-control-sm" />
+              </div>
+              <div class="col-sm-6">
+                <label for="nama-pasien" class="form-label small fw-semibold mb-1">Nama Pasien</label>
+                <input id="nama-pasien" type="text" required placeholder="Hanifah" class="form-control form-control-sm" />
+              </div>
+
+              <div class="col-sm-6">
+                <label for="alamat-pasien" class="form-label small fw-semibold mb-1">Alamat</label>
+                <input id="alamat-pasien" type="text" required placeholder="Rawasari" class="form-control form-control-sm" />
+              </div>
+              <div class="col-sm-6">
+                <label for="telp-pasien" class="form-label small fw-semibold mb-1">Telp</label>
+                <input id="telp-pasien" type="text" required placeholder="4248951" class="form-control form-control-sm" />
+              </div>
+
+              <div class="col-sm-6">
+                <label for="kode-dokter" class="form-label small fw-semibold mb-1">Kode Dokter</label>
+                <input id="kode-dokter" type="text" required placeholder="D2" class="form-control form-control-sm" />
+              </div>
+              <div class="col-sm-6">
+                <label for="nama-dokter" class="form-label small fw-semibold mb-1">Nama Dokter</label>
+                <input id="nama-dokter" type="text" required placeholder="dr. Dewi" class="form-control form-control-sm" />
+              </div>
+
+              <div class="col-sm-6">
+                <label for="spesialis" class="form-label small fw-semibold mb-1">Spesialis</label>
+                <input id="spesialis" type="text" required placeholder="Anak" class="form-control form-control-sm" />
+              </div>
+              <div class="col-sm-6">
+                <label for="tarif-dokter" class="form-label small fw-semibold mb-1">Tarif Dokter (Rp)</label>
+                <input id="tarif-dokter" type="number" min="0" step="500" required placeholder="60000" class="form-control form-control-sm" />
+              </div>
+            </div>
+
+            <!-- Rincian Obat Dinamis -->
+            <div class="annisa-panel-bg rounded-3 p-3 mt-4">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="small fw-bold text-uppercase">Rincian Obat</span>
+                <button type="button" id="btn-add-medicine" class="btn btn-annisa-secondary btn-sm py-1 px-2">
+                  + Tambah Obat
+                </button>
+              </div>
+              <div id="medicine-rows" class="d-flex flex-column gap-2"></div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <button type="submit" class="btn btn-annisa-primary btn-sm px-4 py-2">
+                Simpan Data
+              </button>
+              <button type="button" id="btn-reset-form" class="btn btn-annisa-outline btn-sm px-3 py-2">
+                Reset Form
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tabel Data & Cari Data -->
+        <div class="annisa-card p-4 shadow-sm">
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+            <h2 class="h6 fw-bold mb-0">Data Kwitansi & Pasien</h2>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Cari no kwitansi, pasien, dokter..."
+              class="form-control form-control-sm"
+              style="max-width: 260px;"
+            />
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-sm align-middle annisa-table mb-0 small">
+              <thead>
+                <tr>
+                  <th>No / Tgl</th>
+                  <th>Pasien</th>
+                  <th>Dokter</th>
+                  <th class="text-end">Total Bayar</th>
+                  <th class="text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="receipt-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Preview Kwitansi Pembayaran -->
+      <div class="col-lg-6">
+        <div id="printable-receipt" class="annisa-card p-4 shadow-sm">
+          <div class="border-bottom border-2 pb-3" style="border-color: var(--annisa-primary) !important;">
+            <h2 class="h5 fw-extrabold mb-0">Klinik Annisa</h2>
+            <div class="small">Jl Percetakan Negara NO 2</div>
+            <div class="small">Jakarta</div>
+            <h3 class="h6 fw-bold text-center text-uppercase text-decoration-underline mt-3 mb-0">
+              KWITANSI PEMBAYARAN
+            </h3>
+          </div>
+
+          <div class="row g-3 mt-2 small">
+            <div class="col-sm-6">
+              <div class="annisa-panel-bg rounded-3 p-3 h-100">
+                <div class="d-flex"><span class="fw-semibold" style="width: 95px;">No Kwitansi</span><span id="view-no-kwitansi">: K1</span></div>
+                <div class="d-flex"><span class="fw-semibold" style="width: 95px;">No Pasien</span><span id="view-no-pasien">: P2</span></div>
+                <div class="d-flex"><span class="fw-semibold" style="width: 95px;">Nama Pasien</span><span id="view-nama-pasien">: Hanifah</span></div>
+                <div class="d-flex"><span class="fw-semibold" style="width: 95px;">Alamat</span><span id="view-alamat-pasien">: Rawasari</span></div>
+                <div class="d-flex"><span class="fw-semibold" style="width: 95px;">Telp</span><span id="view-telp-pasien">: 4248951</span></div>
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="annisa-panel-soft rounded-3 p-3 h-100">
+                <div class="d-flex"><span class="fw-semibold" style="width: 95px;">Tgl Kwitansi</span><span id="view-tgl-kwitansi">: 2/2/09</span></div>
+                <div class="d-flex"><span class="fw-semibold" style="width: 95px;">Kode Dokter</span><span id="view-kode-dokter">: D2</span></div>
+                <div class="d-flex"><span class="fw-semibold" style="width: 95px;">Nama Dokter</span><span id="view-nama-dokter">: dr. Dewi</span></div>
+                <div class="d-flex"><span class="fw-semibold" style="width: 95px;">Spesialis</span><span id="view-spesialis">: Anak</span></div>
+                <div class="d-flex"><span class="fw-semibold" style="width: 95px;">Tarif</span><span id="view-tarif-dokter">: Rp 60.000</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <div class="small fw-bold mb-2">Rincian Obat :</div>
+            <div class="table-responsive border rounded-3">
+              <table class="table table-sm align-middle annisa-table mb-0 small">
+                <thead>
+                  <tr>
+                    <th>Kode Obat</th>
+                    <th>Nama Obat</th>
+                    <th class="text-end">Harga</th>
+                    <th class="text-center">Qty</th>
+                    <th class="text-end">Jumlah</th>
+                  </tr>
+                </thead>
+                <tbody id="view-medicine-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-3 border-top small">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="fw-semibold">Total Obat</span>
+              <span id="view-total-obat" class="fw-bold">Rp. 45.000</span>
+            </div>
+            <div class="annisa-total-box rounded-3 d-flex justify-content-between px-3 py-2 fw-bold">
+              <span>Total Bayar</span>
+              <span id="view-total-bayar">Rp. 105.000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
